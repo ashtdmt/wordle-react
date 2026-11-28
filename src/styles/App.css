@@ -1,0 +1,241 @@
+/* Wordle React Clone Stylesheet
+   Designed for Mobile-First Responsive Grid & Dynamic State Feedback
+   Author: Alex Rivera | Course: CSE 230A
+*/
+
+:root {
+  --color-correct: #538d4e;   /* Green */
+  --color-present: #b59f3b;   /* Yellow */
+  --color-absent: #3a3a3c;    /* Dark Gray */
+  --color-empty: #121213;     /* Near Black */
+  --color-border: #3a3a3c;
+  --color-active-border: #565758;
+  --color-text: #ffffff;
+  --color-key-bg: #818384;
+  --font-sans: 'Clear Sans', 'Helvetica Neue', Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--color-empty);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.wordle-app {
+  width: 100%;
+  max-width: 500px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0.5rem;
+}
+
+.header {
+  width: 100%;
+  border-bottom: 1px solid var(--color-border);
+  text-align: center;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.1rem;
+  text-transform: uppercase;
+}
+
+.game-board {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 1rem;
+}
+
+.grid-row {
+  display: flex;
+  gap: 6px;
+}
+
+.tile {
+  width: 58px;
+  height: 58px;
+  border: 2px solid var(--color-border);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  user-select: none;
+  transition: transform 0.15s ease-in-out, background-color 0.4s ease, border-color 0.4s ease;
+}
+
+.tile.filled {
+  border-color: var(--color-active-border);
+  animation: pop 0.1s ease-in-out;
+}
+
+.tile.correct {
+  background-color: var(--color-correct);
+  border-color: var(--color-correct);
+  color: var(--color-text);
+}
+
+.tile.present {
+  background-color: var(--color-present);
+  border-color: var(--color-present);
+  color: var(--color-text);
+}
+
+.tile.absent {
+  background-color: var(--color-absent);
+  border-color: var(--color-absent);
+  color: var(--color-text);
+}
+
+@keyframes pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.keyboard {
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.keyboard-row {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.key-btn {
+  font-family: inherit;
+  font-weight: bold;
+  border: 0;
+  padding: 0;
+  height: 58px;
+  border-radius: 4px;
+  cursor: pointer;
+  user-select: none;
+  background-color: var(--color-key-bg);
+  color: var(--color-text);
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-transform: uppercase;
+  font-size: 1.25rem;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.key-btn.wide-key {
+  flex: 1.5;
+  font-size: 0.85rem;
+}
+
+.key-btn:hover {
+  opacity: 0.85;
+}
+
+.key-btn.correct {
+  background-color: var(--color-correct);
+}
+
+.key-btn.present {
+  background-color: var(--color-present);
+}
+
+.key-btn.absent {
+  background-color: var(--color-absent);
+  opacity: 0.4;
+}
+
+/* Modal Styling */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-card {
+  background-color: #1a1a1b;
+  border: 1px solid var(--color-border);
+  padding: 2rem;
+  border-radius: 12px;
+  text-align: center;
+  max-width: 380px;
+  width: 90%;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+.modal-card h2 {
+  font-size: 1.8rem;
+  margin-bottom: 0.75rem;
+}
+
+.modal-card p {
+  font-size: 1.1rem;
+  margin-bottom: 1.25rem;
+  color: #d7dedc;
+}
+
+.solution-highlight {
+  font-weight: bold;
+  color: var(--color-correct);
+  font-size: 1.3rem;
+  letter-spacing: 0.15rem;
+}
+
+.restart-btn {
+  background-color: var(--color-correct);
+  color: #ffffff;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.restart-btn:hover {
+  background-color: #467742;
+}
+
+@media screen and (max-width: 480px) {
+  .tile {
+    width: 48px;
+    height: 48px;
+    font-size: 1.6rem;
+  }
+  .key-btn {
+    height: 48px;
+    font-size: 1rem;
+  }
+}
